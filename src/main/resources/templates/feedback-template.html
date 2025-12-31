@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        @page { size: A4; margin: 0; }
+        body { 
+            font-family: 'Helvetica', sans-serif; 
+            background-color: #0b1622; /* EXACT Background from your image */
+            margin: 0; padding: 0; color: #ffffff;
+        }
+
+        /* 1. Header with precise spacing */
+        .navy-header {
+            padding: 50px 40px 80px 40px;
+        }
+        .org-name { font-size: 36px; font-weight: bold; color: #ffffff; margin: 0; }
+        .report-subtitle { font-size: 14px; color: #00f2ff; letter-spacing: 2px; margin-top: 8px; font-weight: bold; }
+
+        /* 2. THE FLOATING CARD: Precise overlap with teal border */
+        .card-wrapper {
+            margin-top: -60px; /* Pulls it into the navy area */
+            padding: 0 40px;
+        }
+        .info-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            border-bottom: 6px solid #00f2ff; /* That specific neon cyan glow bar */
+            padding: 30px;
+        }
+        .label { font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .value { font-size: 18px; color: #1e293b; font-weight: bold; }
+
+        /* 3. BOXED FEEDBACK ITEMS: Using 'Separate' borders to mimic cards */
+        .feedback-container { padding: 40px; }
+        .feedback-table { 
+            width: 100%; 
+            border-collapse: separate; 
+            border-spacing: 0 15px; 
+        }
+
+        /* Gray Ref ID Box */
+        .id-cell { 
+            background-color: #e2e8f0; 
+            width: 70px; 
+            text-align: center; 
+            font-weight: bold; color: #1e293b; font-size: 11px;
+            border: 1px solid #cbd5e0;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+        }
+
+        /* White Main Content Box */
+        .content-cell { 
+            background-color: #ffffff; 
+            padding: 20px; 
+            border-top: 1px solid #cbd5e0;
+            border-bottom: 1px solid #cbd5e0;
+        }
+
+        /* Light Green Rating Box */
+        .score-cell { 
+            background-color: #f0fff4; 
+            width: 90px; 
+            text-align: center; 
+            font-size: 22px; font-weight: bold; color: #22c55e;
+            border: 1px solid #bbf7d0;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .question { font-size: 16px; font-weight: bold; color: #1e293b; margin-bottom: 5px; }
+        .answer-text { font-size: 12px; color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="navy-header">
+        <h1 class="org-name" th:text="${organization}">Global Solutions Inc.</h1>
+        <div class="report-subtitle">FEEDBACK ANALYSIS REPORT</div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="info-card">
+            <table width="100%">
+                <tr>
+                    <td>
+                        <div class="label">Customer Name</div>
+                        <div class="value" th:text="${userName}">Alex Johnson</div>
+                    </td>
+                    <td>
+                        <div class="label">Email Address</div>
+                        <div class="value" th:text="${userEmail}">alex.j@enterprise.com</div>
+                    </td>
+                    <td align="right">
+                        <div class="label">Submission Date</div>
+                        <div class="value" th:text="${feedbackDate}">October 31, 2023</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="feedback-container">
+        <table class="feedback-table">
+            <tr th:each="f : ${feedbacks}">
+                <td class="id-cell" th:text="${f.id}">Q-101</td>
+                <td class="content-cell">
+                    <div class="question" th:text="${f.question}">How satisfied are you with our platform performance?</div>
+                    <div class="answer-text" th:text="${f.answerText}">The application is extremely responsive even under heavy load.</div>
+                </td>
+                <td class="score-cell" th:text="${f.answer}">5/5</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
